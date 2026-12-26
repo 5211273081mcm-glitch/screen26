@@ -1,2 +1,7 @@
 User-agent: *
-Disallow: /
+Allow: /screen26/screen.jpg
+Allow: /screen26/pearl.jpg
+Allow: /screen26/mark.png
+Allow: /screen26/
+Disallow: /screen26/c/
+Disallow: /screen26/d/

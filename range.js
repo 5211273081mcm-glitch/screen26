@@ -53,7 +53,7 @@ async function respond(request,seed,id){
  const headers={'Accept-Ranges':'bytes','Content-Length':String(hi-lo+1),'Cache-Control':'private, no-store','Content-Type':'video/mp4'};
  if(r)headers['Content-Range']='bytes '+lo+'-'+hi+'/'+total;
  let at=lo,seg=parts.findIndex(z=>z.end>lo),stop=false;
- const fname=k=>id+'/'+String(k-1).padStart(3,'0');
+ const fname=k=>id+'/'+String(k).padStart(3,'0');
  const body=request.method==='HEAD'?null:new ReadableStream({
   cancel(){stop=true},
   async pull(ctrl){
@@ -75,6 +75,6 @@ async function respond(request,seed,id){
 self.addEventListener('fetch',e=>{
  const u=e.request.url;
  if(!u.startsWith(self.registration.scope))return;
- const m=/^stream\/([a-f0-9]{32})\/([ab])\.mp4$/.exec(u.slice(self.registration.scope.length));
+ const m=/^stream\/([a-f0-9]{32})\/([cd])\.mp4$/.exec(u.slice(self.registration.scope.length));
  if(m)e.respondWith(respond(e.request,m[1],m[2]).catch(()=>new Response(null,{status:503})))
 });
